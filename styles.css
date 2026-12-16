@@ -99,9 +99,52 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .nav-cta:hover { background: var(--blue); }
 
-@media (max-width: 680px) {
-  .nav a:not(.nav-cta) { display: none; }
-  .nav a { margin-left: 0; }
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: transparent;
+  border: 1.5px solid var(--blue-deep);
+  border-radius: var(--radius);
+  color: var(--blue-deep);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+}
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+}
+.nav-toggle-bars::before,
+.nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
+.nav-toggle-bars::before { top: -5px; }
+.nav-toggle-bars::after { top: 5px; }
+
+@media (max-width: 760px) {
+  .header-row { position: relative; }
+  .nav-toggle { display: inline-flex; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(11, 46, 78, 0.08);
+    padding: 8px 32px 20px;
+    font-size: 16px;
+  }
+  .nav.is-open { display: flex; }
+  .nav a { margin-left: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nav .nav-cta { margin-top: 12px; text-align: center; border-bottom: none; padding: 12px 18px; }
 }
 
 /* ---------- BUTTONS ---------- */
@@ -158,41 +201,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
-/* Signature element: institutional stat bar (Zahlen und Fakten) */
-.stat-bar {
-  background: var(--blue-deep);
-  border-top: 1px solid rgba(255,255,255,0.08);
+/* Trayectoria mencionada en una línea, sin contadores */
+.hero-proof {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  max-width: 62ch;
+  font-size: 15px;
+  color: var(--ink-soft);
 }
-.stat-bar-inner {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-.stat-item {
-  padding: 34px 24px;
-  border-left: 1px solid rgba(255,255,255,0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.stat-item:first-child { border-left: none; }
-.stat-num {
-  font-family: var(--font-mono);
-  font-size: clamp(28px, 3vw, 38px);
+.hero-proof a {
+  color: var(--blue);
   font-weight: 600;
-  color: var(--white);
-  line-height: 1;
-}
-.stat-label {
-  font-size: 13px;
-  color: #B7CBDC;
-  line-height: 1.4;
-}
-
-@media (max-width: 800px) {
-  .stat-bar-inner { grid-template-columns: repeat(2, 1fr); }
-  .stat-item:nth-child(3) { border-left: none; }
-  .stat-item:nth-child(2n) { border-left: 1px solid rgba(255,255,255,0.14); }
-  .stat-item:nth-child(1), .stat-item:nth-child(3) { border-left: none; }
+  white-space: nowrap;
+  border-bottom: 1px solid currentColor;
+  margin-left: 4px;
 }
 
 /* ---------- PROBLEM ---------- */
@@ -386,6 +409,28 @@ ul { margin: 0; padding: 0; list-style: none; }
   line-height: 1.2;
 }
 .cta-lede { color: var(--ink-soft); font-size: 17px; margin-bottom: 32px; }
+.cta-mail {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.cta-mail-address { color: var(--ink); font-weight: 600; user-select: all; }
+.cta-copy {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: 500 13px var(--font-body);
+  color: var(--blue-deep);
+  cursor: pointer;
+}
+.cta-copy:hover { border-color: var(--blue-deep); }
+.cta-note { margin-top: 18px; font-size: 14px; color: var(--ink-soft); }
 
 /* ---------- FOOTER ---------- */
 .site-footer { padding: 26px 0; border-top: 1px solid var(--line); background: var(--white); }
@@ -397,3 +442,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: 13px;
   color: var(--ink-soft);
 }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.footer-links a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-links a:hover { color: var(--blue); }

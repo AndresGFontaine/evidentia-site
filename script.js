@@ -3,43 +3,44 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Signature element: contador de cifras institucional (estilo "Zahlen und Fakten")
-const counters = document.querySelectorAll(".stat-num[data-count]");
+// Menú para teléfono: abre y cierra la navegación
+const navToggle = document.querySelector(".nav-toggle");
+const nav = document.getElementById("menu-principal");
 
-function animateCounter(el) {
-  const target = parseInt(el.dataset.count, 10);
-  const suffix = el.dataset.suffix || "";
-  if (prefersReducedMotion || !target) {
-    el.textContent = target + suffix;
-    return;
-  }
-  const duration = 900;
-  const start = performance.now();
-  function tick(now) {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.round(eased * target) + suffix;
-    if (progress < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+if (navToggle && nav) {
+  const closeNav = () => {
+    nav.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+  };
+  navToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeNav();
+  });
 }
 
-if ("IntersectionObserver" in window) {
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.6 }
-  );
-  counters.forEach((el) => counterObserver.observe(el));
-} else {
-  counters.forEach(animateCounter);
-}
+// Botón para copiar el correo, por si la persona no tiene programa de correo configurado
+document.querySelectorAll(".cta-copy").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const text = btn.dataset.copy;
+    const original = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Correo copiado";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector(".cta-mail-address"));
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = "Selecciónalo y cópialo";
+    }
+    setTimeout(() => (btn.textContent = original), 2500);
+  });
+});
 
 // Revelado suave al hacer scroll (respeta prefers-reduced-motion)
 if (!prefersReducedMotion && "IntersectionObserver" in window) {

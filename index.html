@@ -15,7 +15,11 @@
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a href="#top" class="logo">EVIDENTIA</a>
-    <nav class="nav" aria-label="Navegación principal">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-text">Menú</span>
+    </button>
+    <nav class="nav" id="menu-principal" aria-label="Navegación principal">
       <a href="#enfoque">Enfoque</a>
       <a href="#programas">Programas</a>
       <a href="#trayectoria">Trayectoria</a>
@@ -37,27 +41,7 @@
         <a href="#contacto" class="btn btn-primary">Conversemos de tu proyecto</a>
         <a href="#programas" class="btn btn-ghost">Ver los programas</a>
       </div>
-    </div>
-
-    <div class="stat-bar" aria-label="Cifras de trayectoria">
-      <div class="wrap stat-bar-inner">
-        <div class="stat-item">
-          <span class="stat-num" data-count="7" data-suffix="+">0</span>
-          <span class="stat-label">años en asuntos clínicos y médicos</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-count="5">0</span>
-          <span class="stat-label">estudios clínicos liderados</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-count="1">0</span>
-          <span class="stat-label">patente como coinventor</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-count="4">0</span>
-          <span class="stat-label">fondos estatales gestionados</span>
-        </div>
-      </div>
+      <p class="hero-proof">Experiencia en estudios clínicos de fase I a III, registros sanitarios en Chile, fondos CORFO y una patente en cannabinoides. <a href="#trayectoria">Ver trayectoria</a></p>
     </div>
   </section>
 
@@ -144,7 +128,7 @@
       </div>
       <div class="evidence-panel">
         <p class="evidence-panel-kicker">Constitución legal</p>
-        <p class="evidence-panel-text">Servicios de Investigación Científica y Médica Evidentia SpA, con base en Providencia, Región Metropolitana, Chile - con 7 años de experiencia apoyando a la industria farmacéutica.</p>
+        <p class="evidence-panel-text">Servicios de Investigación Científica y Médica Evidentia SpA, RUT 78.160.357-0, con domicilio en Providencia, Región Metropolitana, Chile. Constituida en 2025 por un equipo con más de siete años apoyando a la industria farmacéutica.</p>
         <a href="#contacto" class="evidence-panel-link">Solicitar antecedentes completos →</a>
       </div>
     </div>
@@ -196,7 +180,13 @@
       <p class="section-kicker light">Siguiente paso</p>
       <h2>Hablemos de tu proyecto antes de que avances a ciegas.</h2>
       <p class="cta-lede">Una primera conversación basta para saber si tu proyecto tiene un camino regulatorio y científico claro.</p>
-      <a href="mailto:contacto@evidentialabs.cl" class="btn btn-primary btn-large">Agenda una conversación inicial</a>
+      <a href="mailto:contacto@evidentialabs.cl?subject=Conversaci%C3%B3n%20inicial%20sobre%20mi%20proyecto" class="btn btn-primary btn-large">Agenda una conversación inicial</a>
+      <div class="cta-mail">
+        <span>O escríbenos directamente a</span>
+        <strong class="cta-mail-address">contacto@evidentialabs.cl</strong>
+        <button type="button" class="cta-copy" data-copy="contacto@evidentialabs.cl">Copiar correo</button>
+      </div>
+      <p class="cta-note">Cuéntanos en pocas líneas qué producto tienes, en qué etapa está y en qué país quieres registrarlo.</p>
     </div>
   </section>
 
@@ -205,7 +195,11 @@
 <footer class="site-footer">
   <div class="wrap footer-row">
     <span>© <span id="year"></span> Servicios de Investigación Científica y Médica Evidentia SpA</span>
-    <span class="footer-loc">Providencia, Santiago, Chile</span>
+    <span class="footer-links">
+      <span class="footer-loc">Providencia, Santiago, Chile</span>
+      <a href="mailto:contacto@evidentialabs.cl">contacto@evidentialabs.cl</a>
+      <a href="privacidad.html">Política de privacidad</a>
+    </span>
   </div>
 </footer>
 
