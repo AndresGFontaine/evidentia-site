@@ -32,7 +32,7 @@ document.querySelectorAll(".cta-copy").forEach((btn) => {
       btn.textContent = "Correo copiado";
     } catch {
       const range = document.createRange();
-      range.selectNodeContents(document.querySelector(".cta-mail-address"));
+      range.selectNodeContents(document.querySelector(".contact-mail"));
       const sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
@@ -45,7 +45,7 @@ document.querySelectorAll(".cta-copy").forEach((btn) => {
 // Revelado suave al hacer scroll (respeta prefers-reduced-motion)
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
   const revealTargets = document.querySelectorAll(
-    ".program-card, .approach-points li, .statement"
+    ".route-stop, .record-list > div, .label"
   );
 
   revealTargets.forEach((el) => {
