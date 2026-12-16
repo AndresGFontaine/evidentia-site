@@ -5,16 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evidentia - Dirección científica externa para proyectos de salud</title>
 <meta name="description" content="Evidentia evalúa la factibilidad regulatoria, clínica y de negocio de un proyecto de salud antes de que inviertas, y lo acompaña hasta el mercado.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
+<!-- Símbolos de Evidentia para las piezas del cubo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-molecula" viewBox="0 0 24 24"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><circle cx="12" cy="11" r="2.4"/></symbol>
+    <symbol id="i-capsula" viewBox="0 0 24 24"><path d="M8.5 19.5a3.5 3.5 0 0 1-5-5l6-6a3.5 3.5 0 0 1 5 5z"/><path d="M15.5 4.5a3.5 3.5 0 0 1 5 5l-6 6"/><path d="M6.5 11.5l5 5"/></symbol>
+    <symbol id="i-matraz" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a1.5 1.5 0 0 0 1.3 2.3h11.4A1.5 1.5 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></symbol>
+    <symbol id="i-registro" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 14l2 2 4-4"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></symbol>
+    <symbol id="i-curva" viewBox="0 0 24 24"><path d="M4 20h16M4 20V4"/><path d="M7 16l4-5 3 3 5-7"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-cruz" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/></symbol>
+    <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></symbol>
+  </defs>
+</svg>
+
 <header class="site-header" id="top">
   <div class="wrap header-row">
-    <a href="#top" class="logo">Evidentia<span class="logo-dot" aria-hidden="true"></span></a>
+    <a href="#top" class="logo" aria-label="Evidentia, ir al inicio">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="5"/>
+        <path d="M13 11v18M13 11h14M13 20h10M13 29h14"/>
+      </svg>
+      <span class="logo-text"><span>Evidentia</span><span>dirección científica</span></span>
+    </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
       <span class="nav-toggle-text">Menú</span>
@@ -23,7 +45,7 @@
       <a href="#ruta">La ruta</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#colaboraciones">Colaboraciones</a>
-      <a href="#contacto" class="nav-cta">Escríbenos</a>
+      <a href="#contacto" class="nav-cta">Escríbenos <span aria-hidden="true">›</span></a>
     </nav>
   </div>
 </header>
@@ -33,29 +55,30 @@
   <!-- INICIO -->
   <section class="hero">
     <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1>¿Tu producto de salud tiene <em>camino</em> hasta el mercado?</h1>
-        <p class="hero-lede">Evidentia es la dirección científica externa de tu proyecto. Antes de que inviertas en desarrollo o en un registro sanitario, revisamos si es viable en lo regulatorio, lo clínico y el negocio. Si decides avanzar, seguimos contigo hasta la venta.</p>
-        <div class="hero-actions">
-          <a href="#contacto" class="btn btn-primary">Cuéntanos tu proyecto</a>
-          <a href="#ruta" class="btn-link">Ver cómo trabajamos</a>
-        </div>
+      <div class="cube-stage" id="cube-stage" aria-hidden="true">
+        <div class="cube" id="cube"></div>
       </div>
 
-      <aside class="label" aria-label="Ficha de Evidentia">
-        <div class="label-head">
-          <span>Evidentia SpA</span>
-          <span>Providencia, Chile</span>
+      <div class="hero-copy">
+        <div class="hero-chips" aria-hidden="true">
+          <span class="chip chip-dots"></span><span class="chip chip-lines"></span><span class="chip chip-slash"></span>
         </div>
-        <p class="label-title">Dirección científica externa</p>
-        <dl class="label-rows">
-          <div><dt>Para</dt><dd>Laboratorios, empresas de salud y emprendimientos con un producto en desarrollo</dd></div>
-          <div><dt>Productos</dt><dd>Medicamentos, dispositivos médicos, nutracéuticos y cosméticos</dd></div>
-          <div><dt>Especialidad</dt><dd>Fitofármacos y cannabinoides</dd></div>
-          <div><dt>Experiencia</dt><dd>Estudios clínicos de fase I a III, registros sanitarios en Chile, fondos CORFO y una patente</dd></div>
-        </dl>
-        <p class="label-foot">RUT 78.160.357-0</p>
-      </aside>
+        <h1>¿Tu producto de salud tiene camino al mercado?</h1>
+        <p class="hero-lede">* Evidentia es la dirección científica externa de tu proyecto. Antes de que inviertas en desarrollo o en un registro sanitario, revisamos si es viable en lo regulatorio, lo clínico y el negocio. Si decides avanzar, seguimos contigo hasta la venta.</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-solid">Cuéntanos tu proyecto <span aria-hidden="true">›</span></a>
+          <a href="#ruta" class="btn btn-line">Ver cómo trabajamos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="facts" aria-label="Ficha de Evidentia">
+        <div><dt>[ Para ]</dt><dd>Laboratorios, empresas de salud y emprendimientos con un producto en desarrollo</dd></div>
+        <div><dt>[ Productos ]</dt><dd>Medicamentos, dispositivos médicos, nutracéuticos y cosméticos</dd></div>
+        <div><dt>[ Especialidad ]</dt><dd>Moléculas complejas y productos que deben construir su evidencia para registrarse</dd></div>
+        <div><dt>[ Experiencia ]</dt><dd>Estudios clínicos de fase I a III, registros sanitarios en Chile, fondos CORFO y una patente</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -71,32 +94,37 @@
     <div class="wrap">
       <div class="section-head">
         <h2>La ruta, de la idea al mercado</h2>
-        <p>Cinco etapas con un mismo responsable científico. Puedes contratar una sola o acompañarnos todo el camino.</p>
+        <p>* Cinco etapas con un mismo responsable científico. Puedes contratar una sola o acompañarnos todo el camino.</p>
       </div>
 
-      <ol class="route-line">
+      <ol class="route-grid">
         <li class="route-stop">
-          <span class="route-dot" aria-hidden="true"></span>
+          <svg class="route-icon" aria-hidden="true"><use href="#i-lupa"/></svg>
+          <span class="route-num">[ 1 / 5 ]</span>
           <h3>Factibilidad</h3>
           <p>¿Vale la pena? Revisamos lo regulatorio, lo científico y el negocio antes de que se invierta en desarrollo.</p>
         </li>
         <li class="route-stop">
-          <span class="route-dot" aria-hidden="true"></span>
+          <svg class="route-icon" aria-hidden="true"><use href="#i-globo"/></svg>
+          <span class="route-num">[ 2 / 5 ]</span>
           <h3>Estrategia regulatoria</h3>
           <p>La ruta más corta al registro sanitario según el país, la categoría y el tipo de producto.</p>
         </li>
         <li class="route-stop">
-          <span class="route-dot" aria-hidden="true"></span>
+          <svg class="route-icon" aria-hidden="true"><use href="#i-matraz"/></svg>
+          <span class="route-num">[ 3 / 5 ]</span>
           <h3>Estudio clínico</h3>
           <p>Protocolo, coordinación y ejecución, con experiencia directa en fase III y en fondos públicos.</p>
         </li>
         <li class="route-stop">
-          <span class="route-dot" aria-hidden="true"></span>
+          <svg class="route-icon" aria-hidden="true"><use href="#i-curva"/></svg>
+          <span class="route-num">[ 4 / 5 ]</span>
           <h3>Evidencia científica</h3>
           <p>Sustento de eficacia y seguridad, con estudios propios o publicados, para registrar o reforzar un registro.</p>
         </li>
         <li class="route-stop">
-          <span class="route-dot" aria-hidden="true"></span>
+          <svg class="route-icon" aria-hidden="true"><use href="#i-registro"/></svg>
+          <span class="route-num">[ 5 / 5 ]</span>
           <h3>Mercado</h3>
           <p>Desde la aprobación hasta el lanzamiento comercial y la farmacovigilancia posterior.</p>
         </li>
@@ -109,7 +137,7 @@
     <div class="wrap record-grid">
       <div class="record-intro">
         <h2>Lo que ya hemos hecho</h2>
-        <p>Más de siete años en asuntos clínicos y médicos de la industria farmacéutica, con un equipo de profesionales de la salud y postgrados en Epidemiología, Bioestadística y Dirección de Proyectos. Trabajamos con moléculas difíciles, como los cannabinoides, que exigen tanto en lo regulatorio como en lo farmacológico.</p>
+        <p>* Más de siete años en asuntos clínicos y médicos de la industria farmacéutica, con un equipo de profesionales de la salud y postgrados en Epidemiología, Bioestadística y Dirección de Proyectos. Trabajamos con moléculas complejas, que exigen tanto en lo regulatorio como en lo farmacológico.</p>
       </div>
 
       <dl class="record-list">
@@ -123,7 +151,7 @@
         </div>
         <div>
           <dt>Patentes</dt>
-          <dd>Coinvención de una patente que protege el proceso productivo y la indicación terapéutica de una molécula cannabinoide. Peritajes en obtención y defensa de patentes en la región.</dd>
+          <dd>Coinvención de una patente que protege el proceso productivo y la indicación terapéutica de una molécula compleja. Peritajes en obtención y defensa de patentes en la región.</dd>
         </div>
         <div>
           <dt>Financiamiento</dt>
@@ -131,7 +159,7 @@
         </div>
         <div>
           <dt>Formulación</dt>
-          <dd>Medicamentos sintéticos y biológicos, dispositivos médicos, nutracéuticos y cosméticos, pensados desde el diseño para registrarse y venderse. Fortaleza particular en fitofármacos.</dd>
+          <dd>Medicamentos sintéticos y biológicos, dispositivos médicos, nutracéuticos y cosméticos, pensados desde el diseño para registrarse y venderse. Fortaleza particular en productos que llegan con poca evidencia y necesitan construirla.</dd>
         </div>
       </dl>
     </div>
@@ -140,10 +168,9 @@
   <!-- COLABORACIONES -->
   <section class="partners" id="colaboraciones">
     <div class="wrap">
-      <h2 class="partners-title">Con quién hemos trabajado</h2>
+      <h2 class="partners-title">[ Con quién hemos trabajado ]</h2>
       <ul class="partners-run">
-        <li>Laboratorio Chile</li>
-        <li>Teva</li>
+        <li>Laboratorio Chile (Teva)</li>
         <li>IC Farmacéutica</li>
         <li>Universidad de Chile</li>
         <li>Universidad Central</li>
@@ -152,7 +179,7 @@
         <li>Hospital Eduardo Pereira</li>
         <li>Mayo Clinic</li>
       </ul>
-      <p class="partners-note">Industria farmacéutica, academia, salud pública y un centro clínico internacional.</p>
+      <p class="partners-note">* Industria farmacéutica, academia, salud pública y un centro clínico internacional.</p>
     </div>
   </section>
 
@@ -160,15 +187,18 @@
   <section class="contact" id="contacto">
     <div class="wrap contact-grid">
       <div>
-        <h2>Una primera conversación basta para saber si tu proyecto tiene camino.</h2>
-        <p class="contact-lede">Cuéntanos en pocas líneas qué producto tienes, en qué etapa está y en qué país quieres registrarlo.</p>
+        <h2>Conversemos de tu proyecto</h2>
+        <p class="contact-lede">* Una primera conversación basta para saber si tu proyecto tiene camino. Cuéntanos en pocas líneas qué producto tienes, en qué etapa está y en qué país quieres registrarlo.</p>
       </div>
       <div class="contact-box">
+        <span class="contact-label">[ Correo ]</span>
         <a class="contact-mail" href="mailto:contacto@evidentialabs.cl?subject=Conversaci%C3%B3n%20inicial%20sobre%20mi%20proyecto">contacto@evidentialabs.cl</a>
         <div class="contact-actions">
-          <a class="btn btn-amber" href="mailto:contacto@evidentialabs.cl?subject=Conversaci%C3%B3n%20inicial%20sobre%20mi%20proyecto">Escribir un correo</a>
-          <button type="button" class="cta-copy" data-copy="contacto@evidentialabs.cl">Copiar correo</button>
+          <a class="btn btn-solid" href="mailto:contacto@evidentialabs.cl?subject=Conversaci%C3%B3n%20inicial%20sobre%20mi%20proyecto">Escribir un correo <span aria-hidden="true">›</span></a>
+          <button type="button" class="btn btn-line cta-copy" data-copy="contacto@evidentialabs.cl">Copiar correo</button>
         </div>
+        <span class="contact-label">[ Dirección ]</span>
+        <p class="contact-address">Providencia, Región Metropolitana, Chile</p>
       </div>
     </div>
   </section>
@@ -177,14 +207,13 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <span>© <span id="year"></span> Servicios de Investigación Científica y Médica Evidentia SpA · RUT 78.160.357-0</span>
+    <span>[ © <span id="year"></span> Servicios de Investigación Científica y Médica Evidentia SpA · RUT 78.160.357-0 ]</span>
     <span class="footer-links">
-      <span>Providencia, Santiago, Chile</span>
       <a href="privacidad.html">Política de privacidad</a>
     </span>
   </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

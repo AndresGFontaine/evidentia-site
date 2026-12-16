@@ -45,7 +45,7 @@ document.querySelectorAll(".cta-copy").forEach((btn) => {
 // Revelado suave al hacer scroll (respeta prefers-reduced-motion)
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
   const revealTargets = document.querySelectorAll(
-    ".route-stop, .record-list > div, .label"
+    ".route-stop, .record-list > div, .facts > div"
   );
 
   revealTargets.forEach((el) => {
@@ -69,3 +69,71 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
 
   revealTargets.forEach((el) => revealObserver.observe(el));
 }
+
+// El cubo: 6 caras de 3 x 3 piezas con los símbolos de Evidentia.
+// Gira solo y, al pasar el cursor, sigue al cursor y separa sus piezas.
+(function buildCube() {
+  const stage = document.getElementById("cube-stage");
+  const cube = document.getElementById("cube");
+  if (!stage || !cube) return;
+
+  const icons = ["molecula", "capsula", "matraz", "registro", "lupa", "curva", "escudo", "cruz", "globo"];
+  const faces = ["front", "back", "right", "left", "top", "bottom"];
+  const tiles = [];
+
+  faces.forEach((name, f) => {
+    const face = document.createElement("div");
+    face.className = "face face-" + name;
+    for (let i = 0; i < 9; i++) {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      const icon = icons[(i * 4 + f * 2) % icons.length];
+      tile.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-' + icon + '"/></svg>';
+      face.appendChild(tile);
+      tiles.push(tile);
+    }
+    cube.appendChild(face);
+  });
+
+  let rx = -24, ry = 38;           // ángulo actual
+  let targetRx = -24, targetRy = 38;
+  let active = false;
+
+  const render = () => {
+    cube.style.setProperty("--rx", rx.toFixed(2) + "deg");
+    cube.style.setProperty("--ry", ry.toFixed(2) + "deg");
+  };
+  render();
+
+  stage.addEventListener("pointerenter", () => { active = true; stage.classList.add("is-active"); });
+  stage.addEventListener("pointerleave", () => {
+    active = false;
+    stage.classList.remove("is-active");
+    targetRx = -24;
+  });
+  stage.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;   // de -0,5 a 0,5
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    targetRy = ry + x * 14;                            // empuja el giro hacia el cursor
+    targetRx = -24 - y * 70;
+  });
+
+  if (prefersReducedMotion) return;
+
+  const tick = () => {
+    if (!active) targetRy += 0.18;                     // giro lento mientras nadie lo toca
+    rx += (targetRx - rx) * 0.08;
+    ry += (targetRy - ry) * 0.08;
+    render();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // De vez en cuando una pieza gira sobre sí misma
+  setInterval(() => {
+    const t = tiles[Math.floor(Math.random() * tiles.length)];
+    t.classList.add("is-flipping");
+    setTimeout(() => t.classList.remove("is-flipping"), 700);
+  }, 900);
+})();
